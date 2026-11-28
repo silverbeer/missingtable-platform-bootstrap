@@ -337,6 +337,13 @@ spec:
       remoteRef:
         key: missing-table-app-secrets
         property: sb_agents_api_token
+    # Discord webhook for the MLS NEXT Fest scores channel, read by sb-notify
+    # as SB_NOTIFY_DISCORD_FEST_WEBHOOK (SB-1853). Already in AWS SM; any new
+    # sb-notify webhook must be added there BEFORE it is mapped here.
+    - secretKey: sb-notify-discord-fest-webhook
+      remoteRef:
+        key: missing-table-app-secrets
+        property: sb_notify_discord_fest_webhook
 YAML
 
   depends_on = [kubectl_manifest.aws_secret_store]

@@ -344,6 +344,13 @@ spec:
       remoteRef:
         key: missing-table-app-secrets
         property: sb_notify_discord_fest_webhook
+    # Slack #mt-admin-new-users webhook: new invite and app access requests,
+    # read by sb-notify as SB_NOTIFY_SLACK_ADMIN_WEBHOOK (MT SB-1959). Already
+    # in AWS SM (stored 2026-12-02).
+    - secretKey: sb-notify-slack-admin-webhook
+      remoteRef:
+        key: missing-table-app-secrets
+        property: sb_notify_slack_admin_webhook
 YAML
 
   depends_on = [kubectl_manifest.aws_secret_store]

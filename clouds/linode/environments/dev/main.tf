@@ -351,6 +351,16 @@ spec:
       remoteRef:
         key: missing-table-app-secrets
         property: sb_notify_slack_admin_webhook
+    # Instagram posting (MT SB-2017/2018/2019). Already in AWS SM; the backend
+    # reads them as INSTAGRAM_ACCESS_TOKEN / INSTAGRAM_USER_ID (optional refs).
+    - secretKey: instagram-access-token
+      remoteRef:
+        key: missing-table-app-secrets
+        property: instagram_access_token
+    - secretKey: instagram-user-id
+      remoteRef:
+        key: missing-table-app-secrets
+        property: instagram_user_id
 YAML
 
   depends_on = [kubectl_manifest.aws_secret_store]
